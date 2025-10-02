@@ -1,6 +1,8 @@
 package it.start2impact.model;
 
+import java.text.SimpleDateFormat;
 import java.util.Date;
+import java.util.Locale;
 
 public class User {
     private int id;
@@ -69,5 +71,18 @@ public class User {
 
     public void setDocument(String document) {
         this.document = document;
+    }
+
+    @Override
+    public String toString() {
+        SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yy", Locale.ITALY);
+        return "User{" +
+                "id=" + id +
+                ", name='" + name + '\'' +
+                ", surname='" + surname + '\'' +
+                ", dateOfBirth=" + sdf.format(this.dateOfBirth) +
+                ", address='" + address + '\'' +
+                ", document='" + document + '\'' +
+                '}';
     }
 }

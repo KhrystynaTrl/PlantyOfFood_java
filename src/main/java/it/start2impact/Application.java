@@ -1,19 +1,32 @@
 package it.start2impact;
 
+import it.start2impact.exception.EmptyException;
+import it.start2impact.model.User;
+import it.start2impact.services.ReadFileCsv;
+
+import java.io.IOException;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.text.ParseException;
+import java.util.List;
 
 public class Application {
-    public static final String PATH_USERS_CSV = "src/main/resources/csv/utenti.csv";
-    public static final String PATH_PRODUCTS_CSV = "src/main/resources/csv/prodotti.csv";
-    public static final String PATH_SALES_CSV = "src/main/resources/csv/vendite.csv";
-
     public static void main(String[] args) {
-        Path usersPath = Paths.get(PATH_USERS_CSV);
-        Path productsPath = Paths.get(PATH_PRODUCTS_CSV);
-        Path salesPath = Paths.get(PATH_SALES_CSV);
+        try {
+            List<User> userList = ReadFileCsv.readUserCsv();
+            System.out.println(userList);
+
+        }catch (IOException e){
+            System.out.println("Impossible read the file");
+        } catch (ParseException | IllegalArgumentException e) {
+            System.out.println("Check your data");
+        } catch (Exception e){
+            System.out.println(e.getMessage());
+        }
 
     }
+
+
 
 
     private static void printMenu() {
