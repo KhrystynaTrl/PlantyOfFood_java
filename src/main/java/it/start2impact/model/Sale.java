@@ -38,4 +38,13 @@ public class Sale {
     public void setUserId(int userId) {
         this.userId = userId;
     }
+
+    @Override
+    public String toString() {
+        return "Sale{" +
+                "id=" + id +
+                ", productId=" + productId +
+                ", userId=" + userId +
+                '}';
+    }
 }

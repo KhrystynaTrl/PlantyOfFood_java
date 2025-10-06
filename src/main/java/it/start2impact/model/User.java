@@ -75,7 +75,7 @@ public class User {
 
     @Override
     public String toString() {
-        SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yy", Locale.ITALY);
+        SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy", Locale.ITALY);
         return "User{" +
                 "id=" + id +
                 ", name='" + name + '\'' +
