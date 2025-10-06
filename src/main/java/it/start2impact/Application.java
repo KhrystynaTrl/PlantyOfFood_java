@@ -22,12 +22,9 @@ public class Application {
 
         try(Scanner scanner = new Scanner(System.in)){
             boolean stop = false;
-            int input;
             do{
                 printMenu();
-                input = scanner.nextInt();
-                scanner.nextLine();
-                stop = handler.selectInput(input,scanner);
+                stop = handler.selectInput(scanner);
             }
             while (!stop);
 
