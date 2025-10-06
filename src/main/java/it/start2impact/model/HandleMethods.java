@@ -1,8 +1,10 @@
 package it.start2impact.model;
 
-import java.util.InputMismatchException;
-import java.util.List;
-import java.util.Scanner;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.util.*;
 
 public class HandleMethods {
     private final List<Product> productList;
@@ -36,7 +38,19 @@ public class HandleMethods {
                     returnProduct(saleId);
                     break;
                 case 4:
-                    System.out.println("scelta 5");
+                    scanner.nextLine();
+                    System.out.println("Insert your name");
+                    String name = scanner.nextLine();
+                    System.out.println("Insert your surname");
+                    String surname = scanner.nextLine();
+                    System.out.println("Insert your date of birth (dd/MM/yyyy)");
+                    SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy", Locale.ITALY);
+                    Date dateOfBirth = sdf.parse(scanner.nextLine());
+                    System.out.println("Insert your address");
+                    String address = scanner.nextLine();
+                    System.out.println("Insert your document number");
+                    String document = scanner.nextLine();
+                    addUser(name,surname,dateOfBirth,address,document);
                     break;
                 case 0:
                     return true;
@@ -44,8 +58,8 @@ public class HandleMethods {
                     System.out.println("Invalid input");
             }
 
-        } catch (InputMismatchException e){
-            System.err.println("Please text a valid id number");
+        } catch (InputMismatchException | ParseException e){
+            System.err.println("Please text a valid input");
             scanner.nextLine();
         }
         return false;
@@ -56,7 +70,7 @@ public class HandleMethods {
             System.out.println(product.toString());
         }
     }
-    private int getMaxId(){
+    private int getMaxIdSale(){
         int maxId = 0;
         for(Sale sale: saleList){
             if(sale.getId() > maxId){
@@ -66,6 +80,17 @@ public class HandleMethods {
         return maxId;
     }
 
+    private int getMaxIdUser(){
+        int maxId = 0;
+        for(User user: userList){
+            if(user.getId() > maxId){
+                maxId = user.getId();
+            }
+        }
+        return maxId;
+    }
+
+
     private void buyProduct(int productId, int userId){
         try {
             for(User user : userList){
@@ -73,7 +98,7 @@ public class HandleMethods {
                     for(Product product : productList){
                        if(product.getId() == productId && product.isAvailable()){
                            product.setAvailable(false);
-                           Sale sale = new Sale(getMaxId()+1, productId,userId);
+                           Sale sale = new Sale(getMaxIdSale()+1, productId,userId);
                            saleList.add(sale);
                            return;
                        }
@@ -106,6 +131,17 @@ public class HandleMethods {
         } catch (Exception e){
             System.err.println(e.getMessage());
         }
+    }
+
+    private void addUser(String name, String surname, Date dateOfBirth, String address, String document){
+        User user = new User();
+        user.setId(getMaxIdUser()+1);
+        user.setName(name);
+        user.setSurname(surname);
+        user.setDateOfBirth(dateOfBirth);
+        user.setAddress(address);
+        user.setDocument(document);
+        userList.add(user);
     }
 
 
