@@ -1,9 +1,12 @@
 package it.start2impact.model;
 
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
-import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
 import java.util.*;
 
 public class HandleMethods {
@@ -51,6 +54,9 @@ public class HandleMethods {
                     System.out.println("Insert your document number");
                     String document = scanner.nextLine();
                     addUser(name,surname,dateOfBirth,address,document);
+                    break;
+                case 5:
+                    exportAvailableProductFile();
                     break;
                 case 0:
                     return true;
@@ -144,5 +150,26 @@ public class HandleMethods {
         userList.add(user);
     }
 
+    private void exportAvailableProductFile(){
+        SimpleDateFormat sdfPath = new SimpleDateFormat("dd_MM_yyyy", Locale.ITALY);
+        SimpleDateFormat sdfWrite = new SimpleDateFormat("dd/MM/yyyy", Locale.ITALY);
+        Path newPath = Paths.get("product_"+sdfPath.format(new Date())+".csv");
 
+        try(BufferedWriter writer = Files.newBufferedWriter(newPath)){
+            writer.write("ID;Nome;Data di inserimento;Prezzo;Marca;Disponibile\n");
+            for (Product product:productList){
+                if(product.isAvailable()){
+                    writer.append(String.valueOf(product.getId())).append(";")
+                          .append(product.getName()).append(";")
+                            .append(sdfWrite.format(product.getEntryDate())).append(";")
+                            .append(product.getPrice()).append(";")
+                            .append(product.getBrand()).append(";")
+                            .append(product.isAvailable()?"SI":"NO").append('\n');
+                }
+            }
+        } catch (IOException e){
+            System.err.println(e.getMessage());
+        }
+
+    }
 }

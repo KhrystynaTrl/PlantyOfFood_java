@@ -52,6 +52,7 @@ public class Application {
         System.out.println("2. Buy a product");
         System.out.println("3. Return a product");
         System.out.println("4. Add new product");
+        System.out.println("5. Export available product file");
         System.out.println("0. exit");
     }
 }
