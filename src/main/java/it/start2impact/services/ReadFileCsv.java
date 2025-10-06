@@ -55,7 +55,7 @@ public abstract class ReadFileCsv {
                 product.setEntryDate(sdf.parse(parseElem(elem[2])));
                 product.setPrice(parseElem(elem[3]));
                 product.setBrand(parseElem(elem[4]));
-                product.setAvailable(Boolean.parseBoolean(parseElem(elem[5])));
+                product.setAvailable(parseElem(elem[5]).equalsIgnoreCase("SI"));
                 productList.add(product);
             }
         }

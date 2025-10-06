@@ -27,7 +27,7 @@ public class Application {
                 printMenu();
                 input = scanner.nextInt();
                 scanner.nextLine();
-                stop = handler.selectInput(input);
+                stop = handler.selectInput(input,scanner);
             }
             while (!stop);
 
