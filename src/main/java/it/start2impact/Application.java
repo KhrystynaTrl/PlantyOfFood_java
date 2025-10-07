@@ -21,7 +21,7 @@ public class Application {
         HandleMethods handler = new HandleMethods(productList,userList,saleList);
 
         try(Scanner scanner = new Scanner(System.in)){
-            boolean stop = false;
+            boolean stop;
             do{
                 printMenu();
                 stop = handler.selectInput(scanner);
@@ -51,7 +51,7 @@ public class Application {
         System.out.println("1. View all products");
         System.out.println("2. Buy a product");
         System.out.println("3. Return a product");
-        System.out.println("4. Add new product");
+        System.out.println("4. Add new user");
         System.out.println("5. Export available product file");
         System.out.println("0. exit");
     }

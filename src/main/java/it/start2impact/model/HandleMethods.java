@@ -22,33 +22,32 @@ public class HandleMethods {
 
     public boolean selectInput(Scanner scanner){
         try{
-            int input = scanner.nextInt();
+            int input = handleNextInt(scanner.nextLine(), scanner);
 
             switch (input){
                 case 1:
                     showAllProduct();
+
                     break;
                 case 2:
                     System.out.println("Insert product id");
-                    int productId = scanner.nextInt();
+                    int productId = handleNextInt(scanner.nextLine(), scanner);
                     System.out.println("Insert user id");
-                    int userId = scanner.nextInt();
+                    int userId = handleNextInt(scanner.nextLine(),scanner);
                     buyProduct(productId,userId);
                     break;
                 case 3:
                     System.out.println("Insert sale id to return a product");
-                    int saleId = scanner.nextInt();
+                    int saleId = handleNextInt(scanner.nextLine(), scanner);
                     returnProduct(saleId);
                     break;
                 case 4:
-                    scanner.nextLine();
                     System.out.println("Insert your name");
                     String name = scanner.nextLine();
                     System.out.println("Insert your surname");
                     String surname = scanner.nextLine();
                     System.out.println("Insert your date of birth (dd/MM/yyyy)");
-                    SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy", Locale.ITALY);
-                    Date dateOfBirth = sdf.parse(scanner.nextLine());
+                    Date dateOfBirth = handleNextDate(scanner.nextLine(),scanner);
                     System.out.println("Insert your address");
                     String address = scanner.nextLine();
                     System.out.println("Insert your document number");
@@ -61,12 +60,11 @@ public class HandleMethods {
                 case 0:
                     return true;
                 default:
-                    System.out.println("Invalid input");
+                    System.err.println("Invalid input");
             }
 
-        } catch (InputMismatchException | ParseException e){
+        } catch (InputMismatchException e){
             System.err.println("Please text a valid input");
-            scanner.nextLine();
         }
         return false;
     }
@@ -75,6 +73,7 @@ public class HandleMethods {
         for(Product product: productList ){
             System.out.println(product.toString());
         }
+        System.out.println("These are the products\n");
     }
     private int getMaxIdSale(){
         int maxId = 0;
@@ -106,6 +105,7 @@ public class HandleMethods {
                            product.setAvailable(false);
                            Sale sale = new Sale(getMaxIdSale()+1, productId,userId);
                            saleList.add(sale);
+                           System.out.println("You bought "+product.getName()+"\n");
                            return;
                        }
                    }
@@ -134,7 +134,7 @@ public class HandleMethods {
                     }
                 }
             }
-            System.out.println("Sale id is not present");
+            System.err.println("Sale id is not present");
         } catch (Exception e){
             System.err.println(e.getMessage());
         }
@@ -149,6 +149,7 @@ public class HandleMethods {
         user.setAddress(address);
         user.setDocument(document);
         userList.add(user);
+        System.out.println("User added! \n");
     }
 
     private void exportAvailableProductFile(){
@@ -168,9 +169,28 @@ public class HandleMethods {
                             .append(product.isAvailable()?"SI":"NO").append('\n');
                 }
             }
+            System.out.println("File exported correctly");
         } catch (IOException e){
             System.err.println(e.getMessage());
         }
 
+    }
+    private int handleNextInt(String userInput, Scanner scanner){
+        try {
+            return Integer.parseInt(userInput);
+        } catch (NumberFormatException e){
+            System.err.println("Invalid input, retry");
+            return handleNextInt(scanner.nextLine(), scanner);
+        }
+    }
+
+    private Date handleNextDate(String userInput, Scanner scanner){
+        try{
+            SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy", Locale.ITALY);
+            return sdf.parse(userInput);
+        } catch (ParseException e) {
+            System.err.println("Invalid date, use dd/MM/yyyy format");
+            return handleNextDate(scanner.nextLine(), scanner);
+        }
     }
 }
