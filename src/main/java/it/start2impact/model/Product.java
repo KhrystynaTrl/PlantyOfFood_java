@@ -76,12 +76,12 @@ public class Product {
     public String toString() {
         SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy", Locale.ITALY);
         return "Product{" +
-                "id=" + id +
-                ", name='" + name + '\'' +
-                ", entryDate=" + sdf.format(this.entryDate) +
-                ", price=" + price +
-                ", brand='" + brand + '\'' +
-                ", available=" + (available? "YES" : "NO") +
+                "id = " + id +
+                ", name = '" + name + '\'' +
+                ", entryDate = " + sdf.format(this.entryDate) +
+                ", price = " + price +
+                ", brand = '" + brand + '\'' +
+                ", availabl e =" + (available? "YES" : "NO") +
                 '}';
     }
 }

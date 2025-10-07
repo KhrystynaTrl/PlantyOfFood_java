@@ -128,6 +128,7 @@ public class HandleMethods {
                     for(Product product:productList){
                         if(product.getId() == productId){
                             product.setAvailable(true);
+                            System.out.println("Returned product \n");
                             return;
                         }
                     }
@@ -153,17 +154,17 @@ public class HandleMethods {
     private void exportAvailableProductFile(){
         SimpleDateFormat sdfPath = new SimpleDateFormat("dd_MM_yyyy", Locale.ITALY);
         SimpleDateFormat sdfWrite = new SimpleDateFormat("dd/MM/yyyy", Locale.ITALY);
-        Path newPath = Paths.get("product_"+sdfPath.format(new Date())+".csv");
+        Path newPath = Paths.get("products_"+sdfPath.format(new Date())+".csv");
 
         try(BufferedWriter writer = Files.newBufferedWriter(newPath)){
-            writer.write("ID;Nome;Data di inserimento;Prezzo;Marca;Disponibile\n");
+            writer.write("ID;Data di inserimento;Nome;Marca;Prezzo;Disponibile\n");
             for (Product product:productList){
                 if(product.isAvailable()){
                     writer.append(String.valueOf(product.getId())).append(";")
-                          .append(product.getName()).append(";")
                             .append(sdfWrite.format(product.getEntryDate())).append(";")
-                            .append(product.getPrice()).append(";")
+                            .append(product.getName()).append(";")
                             .append(product.getBrand()).append(";")
+                            .append(product.getPrice()).append(";")
                             .append(product.isAvailable()?"SI":"NO").append('\n');
                 }
             }

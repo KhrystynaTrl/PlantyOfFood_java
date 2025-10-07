@@ -42,9 +42,9 @@ public class Sale {
     @Override
     public String toString() {
         return "Sale{" +
-                "id=" + id +
-                ", productId=" + productId +
-                ", userId=" + userId +
+                "id = " + id +
+                ", productId = " + productId +
+                ", userId = " + userId +
                 '}';
     }
 }

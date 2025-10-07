@@ -77,12 +77,12 @@ public class User {
     public String toString() {
         SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy", Locale.ITALY);
         return "User{" +
-                "id=" + id +
-                ", name='" + name + '\'' +
-                ", surname='" + surname + '\'' +
-                ", dateOfBirth=" + sdf.format(this.dateOfBirth) +
-                ", address='" + address + '\'' +
-                ", document='" + document + '\'' +
+                "id = " + id +
+                ", name = '" + name + '\'' +
+                ", surname = '" + surname + '\'' +
+                ", dateOfBirth = " + sdf.format(this.dateOfBirth) +
+                ", address = '" + address + '\'' +
+                ", document = '" + document + '\'' +
                 '}';
     }
 }
