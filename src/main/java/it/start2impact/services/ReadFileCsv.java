@@ -7,24 +7,25 @@ import it.start2impact.model.User;
 import org.apache.commons.lang3.StringUtils;
 
 import java.io.IOException;
+import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.*;
 
 public abstract class ReadFileCsv {
-    private static final String PATH_USERS_CSV = "src/main/resources/csv/utenti.csv";
-    private static final String PATH_PRODUCTS_CSV = "src/main/resources/csv/prodotti.csv";
-    private static final String PATH_SALES_CSV = "src/main/resources/csv/vendite.csv";
+    private static final String PATH_USERS_CSV = "csv/utenti.csv";
+    private static final String PATH_PRODUCTS_CSV = "csv/prodotti.csv";
+    private static final String PATH_SALES_CSV = "csv/vendite.csv";
 
     private static final SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy", Locale.ITALY);
-    //        Path salesPath = Paths.get(PATH_SALES_CSV);
 
     public static List<User> readUserCsv() throws IOException, EmptyException, ParseException {
         List<User> userList = new ArrayList<>();
-        Path usersPath = Paths.get(PATH_USERS_CSV);
+        Path usersPath = extractResourceToTempFile(PATH_USERS_CSV, "user");
         List<String> rows = getLinesAndRemoveFirst(usersPath);
         for(String row: rows){
             String[] elem = row.split(";");
@@ -44,7 +45,7 @@ public abstract class ReadFileCsv {
 
     public static List<Product> readProductsCsv() throws IOException, EmptyException, ParseException{
         List<Product> productList = new ArrayList<>();
-        Path productsPath = Paths.get(PATH_PRODUCTS_CSV);
+        Path productsPath = extractResourceToTempFile(PATH_PRODUCTS_CSV, "products");
         List<String> rows = getLinesAndRemoveFirst(productsPath);
         for (String row :rows){
             String[] elem = row.split(";");
@@ -65,7 +66,7 @@ public abstract class ReadFileCsv {
 
     public static List<Sale> readSalesCsv() throws IOException, EmptyException, NullPointerException {
         List<Sale> saleList = new ArrayList<>();
-        Path salePath = Paths.get(PATH_SALES_CSV);
+        Path salePath = extractResourceToTempFile(PATH_SALES_CSV, "sales");
         List<String> rows = getLinesAndRemoveFirst(salePath);
         for(String row : rows){
             String[] elem = row.split(";");
@@ -92,5 +93,16 @@ public abstract class ReadFileCsv {
             return striga.trim();
         }
         throw new EmptyException("empty field error");
+    }
+
+    public static Path extractResourceToTempFile(String resourcePath, String outputFileName) throws IOException {
+        InputStream is = ReadFileCsv.class.getClassLoader().getResourceAsStream(resourcePath);
+        if (is == null) {
+            throw new IOException("Resource not found: " + resourcePath);
+        }
+        Path tempFile = Files.createTempFile(outputFileName, null);
+        Files.copy(is, tempFile, StandardCopyOption.REPLACE_EXISTING);
+        tempFile.toFile().deleteOnExit();
+        return tempFile;
     }
 }
