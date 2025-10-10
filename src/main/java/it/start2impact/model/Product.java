@@ -81,7 +81,7 @@ public class Product {
                 ", entryDate = " + sdf.format(this.entryDate) +
                 ", price = " + price +
                 ", brand = '" + brand + '\'' +
-                ", availabl e =" + (available? "YES" : "NO") +
+                ", available =" + (available? "YES" : "NO") +
                 '}';
     }
 }
